@@ -1,0 +1,6 @@
+@SistemaPadariaAPI_HostAddress = http://localhost:5241
+
+GET {{SistemaPadariaAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

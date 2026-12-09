@@ -1,0 +1,152 @@
+import { useState } from 'react';
+
+export default function ContaPagarCadastro({ contaParaEditar, onSalvar, onCancelar }) {
+  const [formData, setFormData] = useState(() => {
+    if (contaParaEditar) {
+      return { ...contaParaEditar };
+    }
+    return {
+      descricao: '',
+      valor: 0.0,
+      dataVencimento: '',
+      dataPagamento: '',
+      categoria: '',
+      fornecedor: '',
+      status: 'pendente',
+      formaPagamento: '',
+      observacao: '',
+    };
+  });
+
+  const handleChange = (e) => {
+    const { name, value, type } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'number' ? parseFloat(value) || 0 : value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSalvar(formData);
+  };
+
+  return (
+    <div className="card form-card">
+      <h2>{contaParaEditar ? 'Editar Conta a Pagar' : 'Nova Conta a Pagar'}</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="form-grid">
+          <div className="form-group full-width">
+            <label>Descrição *</label>
+            <input
+              type="text"
+              name="descricao"
+              maxLength={255}
+              value={formData.descricao}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Valor (R$) *</label>
+            <input
+              type="number"
+              step="0.01"
+              name="valor"
+              value={formData.valor}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Data Vencimento *</label>
+            <input
+              type="datetime-local"
+              name="dataVencimento"
+              value={formData.dataVencimento}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Data Pagamento (Opcional)</label>
+            <input
+              type="datetime-local"
+              name="dataPagamento"
+              value={formData.dataPagamento}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Categoria *</label>
+            <input
+              type="text"
+              name="categoria"
+              maxLength={100}
+              value={formData.categoria}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Fornecedor *</label>
+            <input
+              type="text"
+              name="fornecedor"
+              maxLength={255}
+              value={formData.fornecedor}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Status *</label>
+            <select name="status" value={formData.status} onChange={handleChange} required>
+              <option value="pendente">Pendente</option>
+              <option value="paga">Paga</option>
+              <option value="vencida">Vencida</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Forma de Pagamento *</label>
+            <input
+              type="text"
+              name="formaPagamento"
+              maxLength={50}
+              value={formData.formaPagamento}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group full-width">
+            <label>Observação *</label>
+            <textarea
+              name="observacao"
+              rows="3"
+              value={formData.observacao}
+              onChange={handleChange}
+              required
+            />
+          </div>
+        </div>
+
+        <div className="form-actions">
+          <button type="button" className="btn-secondary" onClick={onCancelar}>
+            Cancelar
+          </button>
+          <button type="submit" className="btn-success">
+            Salvar Conta
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
